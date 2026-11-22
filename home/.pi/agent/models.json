@@ -5,10 +5,8 @@
         "sendSessionAffinityHeaders": true
       }
     },
-    "zai": {
-      "compat": {
-        "sendSessionAffinityHeaders": true
-      }
+    "kimi-coding": {
+      "baseUrl": "https://api.kimi.com/coding/v1"
     }
   }
 }

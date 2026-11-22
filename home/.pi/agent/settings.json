@@ -8,7 +8,7 @@
   "hideThinkingBlock": true,
   "showCacheMissNotices": true,
   "quietStartup": true,
-  "theme": "rose-pine-moon",
+  "theme": "tokyo-night",
   "steeringMode": "all",
   "followUpMode": "all",
   "collapseChangelog": true,
@@ -17,42 +17,46 @@
     "/Users/dtabolich/Projects/dotfiles/home/.pi/agent/prompts"
   ],
   "packages": [
-    "npm:pi-web-access@0.33.0",
-    "npm:@ryan_nookpi/pi-extension-codex-fast-mode@0.2.7",
-    "git:github.com/algal/pi-openai-server-compaction@c6d593087709e9481223dc6c6c2269b371b5e055",
+    "npm:pi-web-access@0.48.0",
+    "git:github.com/algal/pi-openai-server-compaction@8a3de2f3b0c178fdd6f73f2f94172dfc3943e466",
     "npm:pi-lean-edit@0.3.6",
-    "npm:pi-lens@4.3.0",
-    "npm:cc-safety-net@2.4.11",
-    "npm:@juicesharp/rpiv-ask-user-question@2.11.0",
-    "npm:pi-hermes-memory@0.9.9",
+    "npm:pi-lens@4.5.1",
+    "npm:cc-safety-net@2.8.2",
+    "npm:@juicesharp/rpiv-ask-user-question@2.15.0",
+    "npm:pi-hermes-memory@0.11.0",
     "npm:pi-simplify@0.2.3",
-    "npm:pi-mcp-adapter@3.1.0",
-    "npm:@narumitw/pi-usage@0.61.1",
-    "npm:@juicesharp/rpiv-todo@2.11.0",
-    "npm:pi-background-tasks@2.6.8",
-    "npm:@narumitw/pi-plan-mode@0.58.3",
-    "npm:@narumitw/pi-auto-thinking@0.1.15",
-    "npm:pi-powerline-footer@0.18.0",
-    "npm:@d3ara1n/pi-context-include@3.0.0",
-    "npm:pi-cache-optimizer@2.8.11",
-    "npm:@langfuse/pi-observability-plugin@0.1.2",
-    "npm:@bacnh85/pi-a2a@0.7.13",
-    "npm:@haphazarddev/pi-copy-code-block@0.2.3"
+    "npm:@narumitw/pi-usage@0.69.4",
+    "npm:@juicesharp/rpiv-todo@2.15.0",
+    "npm:pi-background-tasks@2.6.10",
+    "npm:@narumitw/pi-plan-mode@0.61.0",
+    "npm:pi-powerline-footer@0.22.0",
+    "npm:pi-cache-optimizer@2.10.8",
+    "npm:pi-token-speed@0.13.1"
   ],
   "powerlineShortcuts": {
     "copyEditor": "ctrl+alt+e"
   },
-  "lastChangelogVersion": "0.85.1",
+  "lastChangelogVersion": "1.5.2",
   "defaultProvider": "kimi-coding",
-  "defaultModel": "k3",
+  "defaultModel": "k3.1-pro",
   "defaultThinkingLevel": "high",
   "enabledModels": [
     "deepseek/*",
-    "zai/*",
-    "kimi-coding/*",
-    "~*/*"
+    "kimi-coding/*"
   ],
   "compaction": {
     "enabled": true
+  },
+  "powerline": "full",
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-web-access@0.46.0\",\"scope\":\"user\"}": "0.46.0",
+    "{\"source\":\"git:github.com/algal/pi-openai-server-compaction@8a3de2f3b0c178fdd6f73f2f94172dfc3943e466\",\"scope\":\"user\"}": "0.1.0",
+    "{\"source\":\"npm:pi-lens@4.4.7\",\"scope\":\"user\"}": "4.4.7",
+    "{\"source\":\"npm:pi-powerline-footer@0.22.0\",\"scope\":\"user\"}": "0.22.0"
+  },
+  "tokenSpeed": {
+    "icon": "⚡",
+    "displayColors": {},
+    "updateInterval": 0
   }
 }
