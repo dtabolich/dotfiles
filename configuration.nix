@@ -47,6 +47,7 @@
     onActivation.cleanup = "zap";  # remove anything not listed here
     # autoUpdate off: Homebrew's cask API currently breaks `powershell` fetch mid-bundle.
     onActivation.autoUpdate = false;
+    onActivation.upgrade = true;    # brew upgrade for outdated brews/casks on every switch
     onActivation.extraFlags = [ "--force" ];
 
     # Minimal brew: darwin gaps + agent multiplexer. Everyday CLIs live in home.nix.
@@ -58,6 +59,9 @@
       "leaf-markdown-viewer"
       "pi-coding-agent"
       "kimi-code"
+      # Agent workflow CLIs. Homebrew keeps OpenSpec 2.x; locked nixpkgs still has 1.x.
+      "worktrunk"
+      "openspec"
       "colima"
       "docker"
       "docker-buildx"
@@ -65,7 +69,6 @@
       "docker-credential-helper"
     ];
     casks = [
-      "claude-code"
       "dotnet-sdk"
       "espanso"
       "maccy"
