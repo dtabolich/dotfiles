@@ -1,4 +1,4 @@
-{ config, pkgs, user, ... }:
+{ config, lib, pkgs, user, ... }:
 
 let
   dotfiles = "${config.home.homeDirectory}/.dotfiles";
@@ -25,6 +25,7 @@ in
     p7zip
     mkcert
     netcat-gnu
+    railway
     tree-sitter
     # WezTerm fonts (loaded via ~/Library/Fonts/HomeManager in wezterm.lua).
     # Cycle with Alt+Shift+F / Alt+Shift+B; default is FiraMono Nerd Font.
@@ -45,7 +46,6 @@ in
     nerd-fonts.sauce-code-pro # Source Code Pro
 
     # build / languages (node version via mise; Python is Nix-owned, below)
-    cmake
     go
     mono
     powershell # brew cask currently breaks brew bundle API fetch
@@ -298,7 +298,6 @@ in
 
       # Krew (if plugins were installed previously)
       export PATH="''${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
-
       # skills-link - symlink project .cursor/skills into .claude/skills.
       # Relative links so clones stay portable; re-run after adding Cursor skills.
       skills-link() {
@@ -389,9 +388,15 @@ in
     };
   };
 
-  # Edit-in-place: the real file stays in my repo, ~/.config just points at it.
+  # WezTerm reads ~/.config/wezterm at launch. A home.file mkOutOfStoreSymlink
+  # still hops through the store generation, so a FileVault-unmounted /nix
+  # makes WezTerm fall back to a stock zsh with no config. Keep a direct
+  # repo symlink after Home Manager's linkGeneration step.
   home.file.".config/wezterm".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/wezterm";
+  home.activation.linkWeztermDirect = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    ln -sfn "${dotfiles}/home/.config/wezterm" "${config.home.homeDirectory}/.config/wezterm"
+  '';
   home.file.".config/nvim".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/nvim";
   home.file.".config/yazi".source =
