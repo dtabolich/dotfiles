@@ -6,7 +6,10 @@
       }
     },
     "kimi-coding": {
-      "baseUrl": "https://api.kimi.com/coding/v1"
+      "baseUrl": "https://api.kimi.com/coding/v1",
+      "compat": {
+        "supportsDeveloperRole": false
+      }
     }
   }
 }
