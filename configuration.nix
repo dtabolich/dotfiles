@@ -46,6 +46,7 @@
     enable = true;
     onActivation.cleanup = "zap";  # remove anything not listed here
     # autoUpdate off: Homebrew's cask API currently breaks `powershell` fetch mid-bundle.
+    # rebuild.sh runs `brew update` before activation, so upgrade still sees fresh versions.
     onActivation.autoUpdate = false;
     onActivation.upgrade = true;    # brew upgrade for outdated brews/casks on every switch
     onActivation.extraFlags = [ "--force" ];
