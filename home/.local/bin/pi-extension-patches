@@ -3,8 +3,8 @@
  * pi-extension-patches - keep local patches to installed pi extension packages applied.
  *
  * Why this exists: pi extensions live in their own unmanaged <agent>/npm package trees, so
- * any in-place edit disappears the next time that package is updated or reinstalled. Two
- * local patches are tracked here:
+ * any in-place edit disappears the next time that package is updated or reinstalled. The
+ * local patch tracked here:
  *
  *   1. pi-background-tasks registers Ctrl+Alt+C for a documented "/bg-clear fallback", the
  *      same key @haphazarddev/pi-copy-code-block registers to copy the latest code block.
@@ -12,9 +12,13 @@
  *      "Extension shortcut conflict: 'ctrl+alt+c' registered by both ..." at startup and
  *      silently kept whichever extension loaded last. The losing binding is moved to
  *      Ctrl+Alt+N here.
- *   2. pi-powerline-footer hardcodes a per-character rainbow for think:high|xhigh|max with
- *      no config option, theme key, env var, or status key that avoids it. The patch makes
- *      that segment follow the active theme.
+ *
+ * Retired patches (fixed upstream, kept here as history in case a downgrade revives them):
+ *   - pi-powerline-footer < 0.20 hardcoded a per-character rainbow for think:high|xhigh|max;
+ *     0.20.1 colors that segment from the theme (thinkingHigh/Xhigh/Max) like the patch did.
+ *   - @juicesharp/rpiv-* < 2.13 and pi-hermes-memory < 0.9.10 declared host-provided modules
+ *     (typebox, @earendil-works/pi-tui) in dependencies; current versions use peerDependencies.
+ *     DUPLICATE_COPIES still guards against the hermes nested pi-tui copy coming back.
  *
  * Re-run this script after changing any pinned package version in
  * home/.pi/agent/settings.json. It is idempotent: already-patched files are left alone.
@@ -64,41 +68,15 @@ const PATCHES = [
       },
     ],
   },
-  {
-    pkg: "pi-powerline-footer",
-    file: "segments.ts",
-    why: "upstream rainbow for think:high|xhigh|max has no knob; follow the active theme instead",
-    replacements: [
-      {
-        label: "drop now-unused rainbow import",
-        from: 'import { fg, rainbow, applyColor } from "./theme.ts";',
-        to: 'import { fg, applyColor } from "./theme.ts";',
-      },
-      {
-        label: "theme-aware think:high|xhigh|max colors",
-        from: [
-          '    if (level === "high" || level === "xhigh" || level === "max") {',
-          '      return { content: rainbow(content), visible: true };',
-          "    }",
-        ].join("\n"),
-        to: [
-          "    // Local patch: solid theme-aware colors instead of the hardcoded rainbow gradient",
-          "    // for high/xhigh/max. Uses the pi theme tokens thinkingHigh/thinkingXhigh/thinkingMax,",
-          "    // which every theme defines (e.g. rose-pine-moon maps them to rose/love/gold).",
-          "    // Upstream applies RAINBOW_COLORS per character here; see AGENTS.md note.",
-          '    if (level === "high") {',
-          '      return { content: applyColor(ctx.theme, "thinkingHigh", content), visible: true };',
-          "    }",
-          '    if (level === "xhigh") {',
-          '      return { content: applyColor(ctx.theme, "thinkingXhigh", content), visible: true };',
-          "    }",
-          '    if (level === "max") {',
-          '      return { content: applyColor(ctx.theme, "thinkingMax", content), visible: true };',
-          "    }",
-        ].join("\n"),
-      },
-    ],
-  },
+];
+
+/**
+ * Installed copies of host-provided modules inside an extension's own node_modules bypass
+ * the extension loader and create duplicate runtime modules. Removing the directory is safe:
+ * the module then resolves to pi's own copy. Listed as <pkg>/<nested module dir>.
+ */
+const DUPLICATE_COPIES = [
+  { pkg: "pi-hermes-memory", dir: "node_modules" },
 ];
 
 /** Which package must register which shortcut, and the source text proving it. */
@@ -286,9 +264,32 @@ function checkPowerlineBindings() {
   }
 }
 
+function removeDuplicateCopies() {
+  console.log("");
+  console.log("duplicate runtime copies");
+
+  for (const entry of DUPLICATE_COPIES) {
+    const target = path.join(modulesDir, entry.pkg, entry.dir);
+    const label = `${entry.pkg}/${entry.dir}`;
+
+    if (!fs.existsSync(target)) {
+      console.log(`  ok        ${label} (absent)`);
+      continue;
+    }
+    if (checkOnly) {
+      console.log(`  present   ${label} (re-run without --check to remove)`);
+      problems.push(`${label} is installed and can bypass the extension loader`);
+      continue;
+    }
+    fs.rmSync(target, { recursive: true, force: true });
+    console.log(`  removed   ${label}`);
+  }
+}
+
 applyPatches();
 checkShortcutOwnership();
 checkPowerlineBindings();
+removeDuplicateCopies();
 
 console.log("");
 if (problems.length === 0) {
