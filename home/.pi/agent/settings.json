@@ -37,7 +37,7 @@
   "powerlineShortcuts": {
     "copyEditor": "ctrl+alt+e"
   },
-  "lastChangelogVersion": "1.8.0",
+  "lastChangelogVersion": "1.10.0",
   "defaultProvider": "kimi-coding",
   "defaultModel": "k3.1-pro",
   "defaultThinkingLevel": "high",
