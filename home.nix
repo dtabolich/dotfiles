@@ -119,6 +119,9 @@ in
     statix # nix linter
 
     # terminal-first dev productivity
+    # email
+    aerc # terminal email client
+    w3m # renders HTML email through aerc's default filter
     # shell history & navigation
     atuin # shell history with context (sync disabled below)
     ghq # clone/organize repos by host, jump with zoxide
@@ -160,6 +163,7 @@ in
     EDITOR = "nvim";
     VISUAL = "nvim";
     BAT_THEME = "TwoDark";
+    OPENSPEC_TELEMETRY = "0";
   };
   # Determinate's `nix` lives here. nix-darwin replaces /etc/zshrc and never
   # sources /etc/profile.d/nix.sh, so without this entry `nix` is missing and
@@ -251,6 +255,11 @@ in
     '';
     initContent = ''
       bindkey '^f' autosuggest-accept
+
+      # Worktrunk: let wt switch/remove change the current shell's directory.
+      if (( $+commands[wt] )); then
+        eval "$(wt config shell init zsh)"
+      fi
 
       # fzf-tab must load before other compinit hooks; source it early.
       if [ -f "${pkgs.zsh-fzf-tab}/share/fzf-tab/fzf-tab.plugin.zsh" ]; then
