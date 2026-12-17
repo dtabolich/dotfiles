@@ -1,6 +1,7 @@
 # global agent instructions
 
 - Agents must **never run `sudo` or any privilege-escalation command** on the user's local machine. If elevated access is needed, stop and ask the user explicitly.
+- **Never access the `in-CAD` application source tree (`**/in-CAD/**`) in any way.** Do not read, list, search, copy, patch, modify, or delete its files. Do not inspect its sources through Git commands or run commands against that repository. No read-only access is allowed. Sibling repositories are not covered by this rule.
 - **Never create, modify, or delete resources in ANY cloud provider without fresh explicit approval in the current request.** This applies to every provider (AWS, Azure, GCP, Yandex Cloud, Cloudflare, Hetzner, Railway infrastructure, etc.) and covers buckets, databases, VMs, functions, DNS, IAM, and any other billable or stateful resource. Read-only operations (list, show, query, cost analysis) are allowed. Project-level AGENTS.md files may grant standing approval for specific already-existing infrastructure. If unsure whether an operation mutates cloud state, stop and ask first.
 - Any VM access (including read-only) requires **fresh explicit approval** in the current user request: which VM and what action. Prior chat mentions are not standing auth. Approval for one VM/purpose never extends to another. Prefer local workspace.
 - Git remotes, fetch, and push: SSH whenever possible. Do not add HTTPS remotes when SSH exists.
@@ -18,6 +19,14 @@
   If you see one, even if it is not caused by what you are working on right now, still get it fixed.
 - Before using "dynamic workflows", "ultra code" or any harness feature that immediately spawns a large swarm of subagents, always explain the tradeoffs and ask the user for explicit approval.
 - When you show code or shell commands the user is expected to run, copy, or paste into a terminal, wrap each snippet in its own fenced markdown code block with a language tag (```bash,```zsh, ```python, etc.). Never leave runnable code inline inside prose, and keep the block content directly runnable: no shell prompt prefixes ($, >, %), no line numbers, no interleaved command output or comments that would need manual stripping before pasting. A code block should contain one self-contained logical unit (e.g. a single command or a complete script), because users paste blocks into a terminal as-is.
+
+## Agent workflow tools
+
+- Superpowers provides design, TDD, debugging, and verification skills. Use relevant skills without turning trivial tasks into a heavy process.
+- Use pi-subagents selectively. A single scout or reviewer is appropriate for non-trivial work. Ask before parallel fan-out or a large swarm.
+- Use Worktrunk when agents work in parallel. Give each agent a separate worktree with `wt switch --create`. Never remove worktrees or branches unless the user asked.
+- OpenSpec is opt-in per repository. To enable it for Pi and Kimi Code, run `openspec init --tools pi,kimi`. Use it for substantial changes that need durable specs, not small fixes.
+- With OpenSpec active, its artifacts own requirements and task status. Superpowers still owns TDD, debugging, and verification. Do not create a second planning process.
 
 ## Writing style for assistant responses (ASD-STE100 derived)
 

@@ -190,18 +190,26 @@ When enabled, Calm hides collapsed thinking and the call/result shells for Pi's 
 
 Calm never changes prompts, tool execution, model context, session data, or ordering. `/share` and `/export` use the complete stock transcript. Generic custom tools, images, and unsupported Pi transcript classes deliberately remain visible because Pi has no safe general-purpose transcript filter. If a future Pi release no longer exports the exact collapsed-thinking rendering seam, Calm logs one diagnostic and leaves only that adapter disabled; all other behavior remains available.
 
-Pi's package system declares two third-party sources in the linked global `settings.json`:
+Pi's linked global `settings.json` uses exact npm versions and commit pins. Pi does not move these pins during package updates. A deliberate update requires a source review and an explicit pin change. Global declarations install missing pinned packages automatically at startup. Pi keeps downloaded npm and git package trees in its unmanaged `~/.pi/agent/npm` and `~/.pi/agent/git` directories, outside Home Manager and Git tracking.
 
-- `npm:@ryan_nookpi/pi-extension-codex-fast-mode@0.2.6` - the exact public npm release from `ryan_nookpi`.
-- `git:github.com/algal/pi-openai-server-compaction@c6d593087709e9481223dc6c6c2269b371b5e055` - the exact public `algal` commit for experimental OpenAI server-side compaction.
+The agent workflow additions are:
 
-The version and commit are immutable pins, so Pi does not move them during package updates. Deliberate updates require a new source and security audit, followed by an explicit pin change in `home/.pi/agent/settings.json`. On Pi 0.82.0, global settings declarations install missing pinned packages automatically at startup. No one-time install command is required. Pi keeps the downloaded npm and git package trees in its own unmanaged `~/.pi/agent/npm` and `~/.pi/agent/git` runtime directories, outside Home Manager and Git tracking.
+- `git:github.com/obra/superpowers` - design, TDD, systematic debugging, review, and verification skills. Its Pi extension loads the bootstrap after startup and compaction.
+- `npm:pi-subagents` - focused scout, reviewer, worker, oracle, and research agents, including bounded background execution and Herdr integration.
+- `worktrunk` - parallel-agent worktrees, shell switching, merge automation, and shared build caches. Home Manager installs its zsh integration through `wt config shell init zsh`.
+- `openspec` - per-repository durable specifications for substantial changes. Initialize it only in repositories that opt in:
 
-Both packages execute with your full user permissions and must be trusted like any other executable code. The compaction package is experimental, sends the relevant OpenAI compaction and continuity data to OpenAI, and upstream declares the stale peer range `>=0.80.9 <0.81.0`; this exact immutable ref was locally proven to load and perform remote compaction on Pi 0.82.0. Do not treat that proof as a guarantee for a different Pi version or a different package ref.
+```bash
+openspec init --tools pi,kimi
+```
 
-Two installed packages are additionally patched in place, because the behaviour they need has no configuration hook. `pi-background-tasks` registers `Ctrl+Alt+C` for a documented "/bg-clear fallback", the same key `@haphazarddev/pi-copy-code-block` registers to copy the latest code block, and Pi offers no supported way to rebind a shortcut an extension registers - so Pi printed `Extension shortcut conflict` and kept whichever extension loaded last, while `pi-powerline-footer` silently intercepted that key inside the editor. `Ctrl+Alt+C` now belongs to `pi-copy-code-block` alone, powerline's copy-editor-text moved to `Ctrl+Alt+E` via `powerlineShortcuts` in `home/.pi/agent/settings.json`, and the background-tasks fallback moved to `Ctrl+Alt+N`. The second patch replaces `pi-powerline-footer`'s hardcoded per-character rainbow for `think:high|xhigh|max` with theme tokens, so that segment follows the active theme. Both edits live in Pi's own unmanaged `~/.pi/agent/npm` trees, so updating or reinstalling either package silently reverts them: `pi-extension-patches` re-applies them, verifies that each shortcut still has exactly one owner, flags a powerline binding that would shadow an extension shortcut, and reports drift when a package changes shape. Run it after changing any pinned package version.
+OpenSpec owns requirements and task artifacts when enabled. Superpowers continues to provide TDD, debugging, and verification, so the two do not create competing plans. OpenSpec telemetry is disabled with `OPENSPEC_TELEMETRY=0` in `home.nix`.
 
-Home Manager deliberately does not manage `~/.pi/agent` itself, or Pi authentication, sessions, trust decisions, caches, npm/git package trees, or any other runtime state. The model overrides contain no credentials or endpoint settings, do not choose a default model, and only take effect after you authenticate Pi yourself. This remains an additive post-video layer: it does not install Pi, a launcher, or package source code into this repository.
+All third-party packages execute with your full user permissions and require the same review as other executable code. The OpenAI server-compaction package is experimental and sends relevant compaction data to OpenAI when used with compatible OpenAI models.
+
+One installed package is patched in place. `pi-background-tasks` moves its fallback from `Ctrl+Alt+C` to `Ctrl+Alt+N`, while powerline's copy-editor action uses `Ctrl+Alt+E`. The edit lives in Pi's unmanaged npm tree, so an update or reinstall can revert it. Run `pi-extension-patches` after changing any pinned package version. The script reapplies the patch, verifies shortcut ownership, checks powerline bindings, and reports drift.
+
+Home Manager deliberately does not manage `~/.pi/agent` itself, or Pi authentication, sessions, trust decisions, caches, npm/git package trees, or any other runtime state. The model overrides contain no credentials and only take effect after you authenticate Pi yourself.
 
 ## Notes
 
