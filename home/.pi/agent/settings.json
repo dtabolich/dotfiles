@@ -5,8 +5,7 @@
   "terminal": {
     "showImages": false
   },
-  "hideThinkingBlock": true,
-  "showCacheMissNotices": true,
+  "hideThinkingBlock": false,
   "quietStartup": true,
   "theme": "tokyo-night",
   "steeringMode": "all",
@@ -31,12 +30,14 @@
     "npm:@narumitw/pi-plan-mode@0.66.2",
     "npm:pi-powerline-footer@0.22.0",
     "npm:pi-cache-optimizer@2.10.13",
-    "npm:pi-token-speed@0.14.0"
+    "npm:pi-token-speed@0.14.0",
+    "git:github.com/obra/superpowers@522986dabe61efd8bee711a6ffe30df679cf6195",
+    "npm:pi-subagents@0.90.0"
   ],
   "powerlineShortcuts": {
     "copyEditor": "ctrl+alt+e"
   },
-  "lastChangelogVersion": "1.5.2",
+  "lastChangelogVersion": "1.8.0",
   "defaultProvider": "kimi-coding",
   "defaultModel": "k3.1-pro",
   "defaultThinkingLevel": "high",
@@ -52,11 +53,23 @@
     "{\"source\":\"npm:pi-web-access@0.46.0\",\"scope\":\"user\"}": "0.46.0",
     "{\"source\":\"git:github.com/algal/pi-openai-server-compaction@8a3de2f3b0c178fdd6f73f2f94172dfc3943e466\",\"scope\":\"user\"}": "0.1.0",
     "{\"source\":\"npm:pi-lens@4.4.7\",\"scope\":\"user\"}": "4.4.7",
-    "{\"source\":\"npm:pi-powerline-footer@0.22.0\",\"scope\":\"user\"}": "0.22.0"
+    "{\"source\":\"npm:pi-powerline-footer@0.22.0\",\"scope\":\"user\"}": "0.22.0",
+    "{\"source\":\"npm:pi-web-access@0.48.0\",\"scope\":\"user\"}": "0.48.0",
+    "{\"source\":\"npm:pi-lens@4.5.1\",\"scope\":\"user\"}": "4.5.1",
+    "{\"source\":\"npm:@narumitw/pi-usage@0.69.4\",\"scope\":\"user\"}": "0.69.4",
+    "{\"source\":\"npm:@narumitw/pi-plan-mode@0.61.0\",\"scope\":\"user\"}": "0.61.0",
+    "{\"source\":\"npm:pi-cache-optimizer@2.10.8\",\"scope\":\"user\"}": "2.10.8",
+    "{\"source\":\"npm:pi-subagents@0.90.0\",\"scope\":\"user\"}": "0.90.0"
   },
   "tokenSpeed": {
     "icon": "⚡",
     "displayColors": {},
     "updateInterval": 0
+  },
+  "notices": {
+    "cacheMisses": true,
+    "cacheWarming": true,
+    "compactionCosts": true,
+    "reasoningDrops": true
   }
 }
